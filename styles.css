@@ -674,29 +674,106 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
 .player-meta { display: grid; min-width: 0; }
 .player-meta span { color: var(--acid); font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
 .player-meta strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.player-center { display: grid; gap: .35rem; }
-.player-controls { display: flex; justify-content: center; align-items: center; gap: .65rem; }
+.player-center { display: grid; gap: .45rem; }
+/* Teclas de radiograbador antiguo: plástico gastado, relieve 3D y
+   presión mecánica al tocarlas. La textura es CSS, sin imagen. */
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 1.25rem .4rem .45rem;
+  border: 1px solid rgba(216,199,174,.16);
+  border-radius: .35rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #262a26 0%, #141714 45%, #090b09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -10px 18px rgba(0,0,0,.65),
+    0 10px 24px rgba(0,0,0,.35);
+}
 .icon-button, .play-button {
+  position: relative;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border: 1px solid #050605;
+  border-radius: .18rem .18rem .28rem .28rem;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,.16), transparent 34%),
+    repeating-linear-gradient(93deg, rgba(255,255,255,.055) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(178deg, rgba(0,0,0,.16) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #4a4f4a 0%, #2b2f2b 38%, #171a17 78%, #0c0e0c 100%);
+  color: #e8e2d4;
+  text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 1px rgba(255,255,255,.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 1px 0 0 rgba(255,255,255,.10),
+    inset -1px 0 0 rgba(0,0,0,.55),
+    inset 0 -9px 0 rgba(0,0,0,.38),
+    0 5px 0 #050605,
+    0 9px 14px rgba(0,0,0,.55);
+  cursor: pointer;
+  transition: transform .07s ease, box-shadow .07s ease, filter .15s ease;
+}
+.icon-button::before, .play-button::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: -1.12rem;
+  transform: translateX(-50%);
+  color: rgba(232,226,212,.82);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.icon-button::after, .play-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(105deg, transparent 18%, rgba(255,255,255,.10) 19%, transparent 21%),
+    linear-gradient(76deg, transparent 63%, rgba(255,255,255,.07) 64%, transparent 66%),
+    radial-gradient(circle at 78% 72%, rgba(216,199,174,.13), transparent 24%);
+  pointer-events: none;
 }
 .icon-button {
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,.045);
-  color: var(--bone);
+  width: 3.35rem;
+  height: 2.75rem;
+  font-size: .82rem;
+  letter-spacing: -.18em;
 }
+#stopButton { color: #d8c7ae; font-size: .95rem; letter-spacing: 0; }
+#stopButton::before { color: #c65a3a; }
 .play-button {
-  width: 3.3rem;
-  height: 3.3rem;
-  border: 0;
-  background: var(--bone);
-  color: #141711;
-  font-size: 1.2rem;
+  width: 3.85rem;
+  height: 2.9rem;
+  font-size: 1.15rem;
   font-weight: 950;
 }
+.icon-button:hover, .play-button:hover { filter: brightness(1.12); }
+.icon-button:active, .play-button:active,
+.play-button[aria-label="Pausar"] {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -4px 0 rgba(0,0,0,.45),
+    inset 0 10px 16px rgba(0,0,0,.45),
+    0 1px 0 #050605,
+    0 4px 8px rgba(0,0,0,.5);
+}
+.icon-button:focus-visible, .play-button:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+.icon-button:disabled { opacity: .45; cursor: default; }
 .progress-row {
   display: grid;
   grid-template-columns: 2.8rem 1fr 2.8rem;
@@ -913,9 +990,9 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
   .player-meta span { font-size: .66rem; }
   .player-meta strong { font-size: .92rem; }
   .player .small { padding: .52rem .68rem; font-size: .78rem; }
-  .player-controls { gap: .5rem; }
-  .icon-button { width: 2.35rem; height: 2.35rem; }
-  .play-button { width: 3rem; height: 3rem; }
+  .player-controls { gap: 2px; padding: 1.15rem .3rem .4rem; }
+  .icon-button { width: 2.85rem; height: 2.55rem; }
+  .play-button { width: 3.3rem; height: 2.7rem; }
   .progress-row { grid-template-columns: 2.25rem 1fr 2.25rem; gap: .45rem; font-size: .76rem; }
   .toast { bottom: 10.2rem; }
   footer { padding-bottom: 1.4rem; font-size: .9rem; }

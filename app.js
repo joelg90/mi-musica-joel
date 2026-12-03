@@ -222,6 +222,7 @@ function updatePlayerUi() {
   const playing = Boolean(currentTrack() && !elements.audio.paused);
   elements.playPauseButton.textContent = playing ? '❚❚' : '▶';
   elements.playPauseButton.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  elements.playPauseButton.dataset.label = playing ? 'PAUSE' : 'PLAY';
   elements.stopButton.disabled = !currentTrack();
   renderEdition();
 }

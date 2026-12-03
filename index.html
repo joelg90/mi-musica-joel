@@ -11,7 +11,7 @@
   <title>Sombras de la destrucción — Discos</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -110,10 +110,10 @@
     </div>
     <div class="player-center">
       <div class="player-controls">
-        <button class="icon-button" id="previousButton" type="button" aria-label="Tema anterior">⏮</button>
-        <button class="play-button" id="playPauseButton" type="button" aria-label="Reproducir">▶</button>
-        <button class="icon-button" id="stopButton" type="button" aria-label="Detener" title="Detener">⏹</button>
-        <button class="icon-button" id="nextButton" type="button" aria-label="Tema siguiente">⏭</button>
+        <button class="icon-button" id="previousButton" type="button" aria-label="Tema anterior" data-label="REW">◀◀</button>
+        <button class="play-button" id="playPauseButton" type="button" aria-label="Reproducir" data-label="PLAY">▶</button>
+        <button class="icon-button" id="stopButton" type="button" aria-label="Detener" title="Detener" data-label="STOP">■</button>
+        <button class="icon-button" id="nextButton" type="button" aria-label="Tema siguiente" data-label="F.FWD">▶▶</button>
       </div>
       <div class="progress-row">
         <span id="currentTime">0:00</span>
@@ -139,6 +139,6 @@
   </dialog>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>
