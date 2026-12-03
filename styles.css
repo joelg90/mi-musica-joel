@@ -390,6 +390,8 @@ h2 {
   height: 100%;
   object-fit: cover;
 }
+/* Centra ópticamente el título impreso dentro del círculo. */
+.cover.sombras.has-image .cover-image { object-position: 47% center; }
 
 .disc { display: none; }
 .disc-label {
