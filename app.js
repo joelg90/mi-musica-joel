@@ -7,6 +7,9 @@ const elements = {
   coverType: document.querySelector('#coverType'),
   coverTitle: document.querySelector('#coverTitle'),
   coverArtCredit: document.querySelector('#coverArtCredit'),
+  coverArtButton: document.querySelector('#coverArtButton'),
+  coverArtDialog: document.querySelector('#coverArtDialog'),
+  coverArtClose: document.querySelector('#coverArtClose'),
   disc: document.querySelector('#disc'),
   discType: document.querySelector('#discType'),
   discTitle: document.querySelector('#discTitle'),
@@ -94,7 +97,9 @@ function renderEdition() {
   elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}${isPlayingEdition ? ' playing' : ''}${isStoppedEdition ? ' reset' : ''}`;
   elements.coverImage.classList.toggle('hidden', !release.coverUrl);
   elements.coverGenerated.classList.toggle('hidden', Boolean(release.coverUrl));
-  elements.coverArtCredit.classList.toggle('hidden', release.id !== 'sombras-de-la-destruccion');
+  const showCoverArt = release.id === 'sombras-de-la-destruccion';
+  elements.coverArtCredit.classList.toggle('hidden', !showCoverArt);
+  elements.coverArtButton.classList.toggle('hidden', !showCoverArt);
   if (release.coverUrl) {
     elements.coverImage.src = release.coverUrl;
     elements.coverImage.alt = `Portada de ${release.title}`;
@@ -266,6 +271,15 @@ elements.releaseGrid.addEventListener('click', (event) => {
 elements.trackList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-track-index]');
   if (button) playTrack(Number(button.dataset.trackIndex));
+});
+
+elements.coverArtButton.addEventListener('click', () => {
+  if (typeof elements.coverArtDialog.showModal === 'function') elements.coverArtDialog.showModal();
+  else elements.coverArtDialog.setAttribute('open', '');
+});
+elements.coverArtClose.addEventListener('click', () => elements.coverArtDialog.close());
+elements.coverArtDialog.addEventListener('click', (event) => {
+  if (event.target === elements.coverArtDialog) elements.coverArtDialog.close();
 });
 
 elements.playReleaseButton.addEventListener('click', () => playTrack(0, { restart: true }));

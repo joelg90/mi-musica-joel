@@ -451,6 +451,81 @@ h2 {
   color: var(--bone);
 }
 .small { padding: .58rem .9rem; }
+.cover-art-link {
+  display: inline-block;
+  margin-top: .85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .02em;
+  text-decoration: underline;
+  text-decoration-color: rgba(32,199,173,.65);
+  text-underline-offset: .25em;
+}
+.cover-art-link:hover, .cover-art-link:focus-visible { color: var(--bone); }
+.cover-art-dialog {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: #07130f;
+  color: var(--bone);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cover-art-dialog::backdrop {
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(6px);
+}
+.cover-art-dialog-inner { position: relative; }
+.cover-art-dialog figure { margin: 0; }
+.cover-art-dialog img {
+  display: block;
+  width: 100%;
+  max-height: calc(94dvh - 4.2rem);
+  object-fit: contain;
+  background: #000;
+}
+.cover-art-dialog figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 1.1rem;
+  font-size: .9rem;
+}
+.cover-art-dialog figcaption span {
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cover-art-dialog figcaption a {
+  color: var(--bone);
+  font-weight: 900;
+  text-decoration-color: var(--acid);
+  text-underline-offset: .2em;
+}
+.cover-art-close {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  z-index: 2;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(233,228,207,.35);
+  border-radius: 50%;
+  background: rgba(7,19,15,.82);
+  color: var(--bone);
+  font-size: 1.7rem;
+  line-height: 1;
+}
 .general-credits { margin-top: 1.35rem; max-width: 34rem; }
 .general-credits summary {
   display: inline-flex;
@@ -791,6 +866,10 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
     line-height: 1.2;
   }
 
+  .cover-art-link { margin-top: .75rem; font-size: .78rem; }
+  .cover-art-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: .9rem; }
+  .cover-art-dialog img { max-height: calc(100dvh - 5rem); }
+  .cover-art-dialog figcaption { padding: .75rem .9rem; font-size: .82rem; }
   .general-credits { margin-top: 1.1rem; }
   .general-credits summary { font-size: .82rem; }
   .credits-panel { padding: .85rem .9rem; }
