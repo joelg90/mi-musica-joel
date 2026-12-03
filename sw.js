@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sombras-de-la-destruccion-v6';
+const CACHE_NAME = 'sombras-de-la-destruccion-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (/\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)) return;
 
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-store' })
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));

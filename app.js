@@ -351,7 +351,7 @@ async function init() {
 
   if ('serviceWorker' in navigator) {
     try {
-      await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
     } catch (error) {
       console.warn('No se pudo registrar el service worker.', error);
     }
