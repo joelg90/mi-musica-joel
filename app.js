@@ -292,7 +292,7 @@ elements.progressInput.addEventListener('input', () => {
 
 async function init() {
   try {
-    const response = await fetch('data/releases.json', { cache: 'no-cache' });
+    const response = await fetch('data/releases.json?v=2', { cache: 'no-cache' });
     const data = await response.json();
     releases = data.releases || [];
   } catch (error) {
