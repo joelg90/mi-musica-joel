@@ -352,6 +352,12 @@ h2 {
   margin-top: 1rem;
   color: var(--acid);
 }
+.release-card:not(.has-cover) {
+  display: flex;
+  flex-direction: column;
+}
+.release-card:not(.has-cover) .card-type { align-self: flex-start; }
+.release-card:not(.has-cover) h3 { margin: auto 0; }
 
 .cover-generated {
   height: 100%;

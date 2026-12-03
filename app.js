@@ -77,12 +77,10 @@ function totalDuration(release) {
 
 function renderReleaseGrid() {
   elements.releaseGrid.innerHTML = releases.map((release) => `
-    <button class="release-card ${escapeHtml(release.theme)} ${release.coverUrl ? 'has-cover' : ''} ${release.id === currentReleaseId ? 'active' : ''}" type="button" data-release="${escapeHtml(release.id)}">
+    <button class="release-card ${escapeHtml(release.theme)} ${release.coverUrl ? 'has-cover' : ''} ${release.id === currentReleaseId ? 'active' : ''}" type="button" data-release="${escapeHtml(release.id)}" aria-label="${escapeHtml(release.title)}, ${escapeHtml(release.type.toLowerCase())}">
       ${release.coverUrl ? `<img class="card-cover" src="${escapeHtml(release.coverUrl)}" alt="">` : ''}
       <span class="card-type">${escapeHtml(release.type)}</span>
       <h3>${escapeHtml(release.title)}</h3>
-      <p>${escapeHtml(release.description)}</p>
-      <span class="card-meta">${release.tracks.length} temas${totalDuration(release)}</span>
     </button>
   `).join('');
 }
