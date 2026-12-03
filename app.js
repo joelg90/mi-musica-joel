@@ -36,6 +36,7 @@ let releases = [];
 let currentReleaseId = null;
 let playingReleaseId = null;
 let currentTrackIndex = -1;
+let playbackStopped = false;
 let toastTimer = null;
 
 function escapeHtml(value = '') {
@@ -90,8 +91,8 @@ function renderEdition() {
   if (!release) return;
 
   const isPlayingEdition = release.id === playingReleaseId && !elements.audio.paused;
-  elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}${isPlayingEdition ? ' playing' : ''}`;
-  elements.disc.classList.toggle('playing', isPlayingEdition);
+  const isStoppedEdition = release.id === playingReleaseId && playbackStopped;
+  elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}${isPlayingEdition ? ' playing' : ''}${isStoppedEdition ? ' reset' : ''}`;
   elements.coverImage.classList.toggle('hidden', !release.coverUrl);
   elements.coverGenerated.classList.toggle('hidden', Boolean(release.coverUrl));
   if (release.coverUrl) {
@@ -177,6 +178,7 @@ async function playTrack(index, { restart = false, releaseId = currentReleaseId 
     return;
   }
 
+  playbackStopped = false;
   playingReleaseId = release.id;
   currentTrackIndex = index;
   elements.player.classList.remove('hidden');
@@ -221,6 +223,7 @@ function updatePlayerUi() {
 
 function stopPlayback() {
   if (!currentTrack()) return;
+  playbackStopped = true;
   elements.audio.pause();
   elements.audio.currentTime = 0;
   elements.progressInput.value = '0';
@@ -303,7 +306,10 @@ elements.shareTrackButton.addEventListener('click', () => {
   });
 });
 
-elements.audio.addEventListener('play', updatePlayerUi);
+elements.audio.addEventListener('play', () => {
+  playbackStopped = false;
+  updatePlayerUi();
+});
 elements.audio.addEventListener('pause', updatePlayerUi);
 elements.audio.addEventListener('ended', () => {
   const release = playingRelease();

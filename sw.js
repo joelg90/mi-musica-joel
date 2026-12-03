@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sombras-de-la-destruccion-v10';
+const CACHE_NAME = 'sombras-de-la-destruccion-v11';
 const APP_SHELL = [
   './',
   './index.html',
