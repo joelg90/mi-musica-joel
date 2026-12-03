@@ -107,37 +107,69 @@ h2 {
 .release-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: clamp(1rem, 2.5vw, 1.6rem);
 }
 .release-card {
   position: relative;
   overflow: hidden;
-  min-height: 25rem;
-  padding: 1.4rem;
-  border: 1px solid var(--line);
-  border-radius: 1.6rem;
-  background: var(--panel);
+  aspect-ratio: 1.08;
+  min-height: 0;
+  padding: 1.25rem 1.35rem 1.25rem calc(10.5% + 1.25rem);
+  border: 1px solid rgba(238,229,207,.42);
+  border-radius: .45rem;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.2) 0 1.2%, rgba(255,255,255,.05) 3.5%, rgba(0,0,0,.28) 8.7%, rgba(255,255,255,.2) 9.35%, transparent 10.2%),
+    var(--panel);
   color: var(--bone);
   text-align: left;
-  box-shadow: var(--shadow);
-  transition: transform 180ms ease, border-color 180ms ease;
+  box-shadow: 0 24px 48px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -2px 3px rgba(0,0,0,.38), inset 2px 0 3px rgba(255,255,255,.12), inset -2px 0 3px rgba(0,0,0,.28);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 .release-card:hover, .release-card.active {
   transform: translateY(-4px) rotate(-0.25deg);
-  border-color: rgba(32, 199, 173, 0.68);
+  border-color: rgba(32, 199, 173, 0.78);
+  box-shadow: 0 32px 58px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 3px rgba(0,0,0,.38), inset 2px 0 3px rgba(255,255,255,.14), inset -2px 0 3px rgba(0,0,0,.28);
+}
+.release-card::before {
+  content: "";
+  position: absolute;
+  left: 9.2%;
+  top: 1.8%;
+  right: 1.8%;
+  bottom: 1.8%;
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.28);
+  pointer-events: none;
 }
 .release-card::after {
-  content: "☢";
+  content: "";
   position: absolute;
-  right: -0.08em;
-  bottom: -0.28em;
-  font-size: 13rem;
-  line-height: 1;
-  opacity: 0.13;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 34% -1%, transparent 0 17px, rgba(255,255,255,.58) 18px, rgba(255,255,255,.12) 20px, transparent 21px),
+    radial-gradient(circle at 79% -1%, transparent 0 17px, rgba(255,255,255,.58) 18px, rgba(255,255,255,.12) 20px, transparent 21px),
+    radial-gradient(circle at 34% 101%, transparent 0 17px, rgba(255,255,255,.5) 18px, rgba(255,255,255,.1) 20px, transparent 21px),
+    radial-gradient(circle at 79% 101%, transparent 0 17px, rgba(255,255,255,.5) 18px, rgba(255,255,255,.1) 20px, transparent 21px),
+    linear-gradient(115deg, rgba(255,255,255,.16), transparent 28%, transparent 72%, rgba(255,255,255,.05)),
+    linear-gradient(90deg, rgba(255,255,255,.18) 0 1.2%, transparent 3.5%, rgba(0,0,0,.24) 8.7%, rgba(255,255,255,.2) 9.35%, transparent 10.2%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -2px 3px rgba(0,0,0,.3);
 }
-.release-card.sombras { background: linear-gradient(145deg, #17352a, #07130f 58%, #3a1a12); }
-.release-card.nucleo { background: linear-gradient(145deg, #24401f, #0a1a14 58%, #17352a); }
+.release-card.sombras {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.2) 0 1.2%, rgba(255,255,255,.05) 3.5%, rgba(0,0,0,.28) 8.7%, rgba(255,255,255,.2) 9.35%, transparent 10.2%),
+    linear-gradient(145deg, #17352a, #07130f 58%, #3a1a12);
+}
+.release-card.nucleo {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.2) 0 1.2%, rgba(255,255,255,.05) 3.5%, rgba(0,0,0,.28) 8.7%, rgba(255,255,255,.2) 9.35%, transparent 10.2%),
+    linear-gradient(145deg, #24401f, #0a1a14 58%, #17352a);
+}
 .release-card .card-type {
+  position: relative;
+  z-index: 3;
   display: inline-block;
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--line);
@@ -150,7 +182,7 @@ h2 {
 }
 .release-card h3 {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   max-width: 9ch;
   margin: 5rem 0 1rem;
   font-size: clamp(2.4rem, 6vw, 4.8rem);
@@ -160,16 +192,16 @@ h2 {
 }
 .release-card p {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   max-width: 28rem;
   color: var(--muted);
   line-height: 1.55;
 }
 .release-card .card-meta {
   position: absolute;
-  left: 1.4rem;
-  bottom: 1.4rem;
-  z-index: 1;
+  left: calc(10.5% + 1.25rem);
+  bottom: 1.25rem;
+  z-index: 3;
   font-weight: 800;
 }
 
@@ -272,25 +304,30 @@ h2 {
 .release-card.has-cover::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  left: 9.2%;
+  top: 1.8%;
+  right: 1.8%;
+  bottom: 1.8%;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,.22);
   background: linear-gradient(180deg, rgba(7,19,15,.08) 28%, rgba(7,19,15,.72) 68%, rgba(7,19,15,.96));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.28);
 }
-.release-card.has-cover::after { display: none; }
 .card-cover {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
+  left: 9.2%;
+  top: 1.8%;
+  z-index: 0;
+  width: 89%;
+  height: 96.4%;
   object-fit: cover;
   object-position: center;
 }
 .release-card.has-cover .card-type {
   position: absolute;
-  top: 1.4rem;
-  left: 1.4rem;
-  z-index: 1;
+  top: 1.25rem;
+  left: calc(10.5% + 1.25rem);
+  z-index: 3;
   background: rgba(7,19,15,.72);
   backdrop-filter: blur(10px);
 }
@@ -529,7 +566,7 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
 @media (max-width: 820px) {
   body { padding-bottom: 11rem; }
   .release-grid { grid-template-columns: 1fr; }
-  .release-card { min-height: 20rem; }
+  .release-card { aspect-ratio: 1.08; min-height: 0; }
   .release-card h3 { margin-top: 3.5rem; }
   .edition-stage { grid-template-columns: 1fr; }
   .cover-scene { width: min(100%, 460px); }
