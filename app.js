@@ -33,6 +33,7 @@ const elements = {
 
 let releases = [];
 let currentReleaseId = null;
+let playingReleaseId = null;
 let currentTrackIndex = -1;
 let toastTimer = null;
 
@@ -56,8 +57,12 @@ function currentRelease() {
   return releases.find((release) => release.id === currentReleaseId) || releases[0];
 }
 
+function playingRelease() {
+  return releases.find((release) => release.id === playingReleaseId) || null;
+}
+
 function currentTrack() {
-  const release = currentRelease();
+  const release = playingRelease();
   return release?.tracks[currentTrackIndex] || null;
 }
 
@@ -104,7 +109,7 @@ function renderEdition() {
   document.title = `${release.title} — Edición digital`;
 
   elements.trackList.innerHTML = release.tracks.map((track, index) => {
-    const active = release.id === currentReleaseId && index === currentTrackIndex;
+    const active = release.id === playingReleaseId && index === currentTrackIndex;
     const playing = active && !elements.audio.paused;
     return `
       <li class="track-row ${active ? 'active' : ''}">
@@ -156,18 +161,19 @@ function setMediaSession(release, track) {
   });
 }
 
-async function playTrack(index, { restart = false } = {}) {
-  const release = currentRelease();
+async function playTrack(index, { restart = false, releaseId = currentReleaseId } = {}) {
+  const release = releases.find((item) => item.id === releaseId) || currentRelease();
   const track = release?.tracks[index];
   if (!release || !track) return;
 
-  if (index === currentTrackIndex && elements.audio.src && !restart) {
+  if (release.id === playingReleaseId && index === currentTrackIndex && elements.audio.src && !restart) {
     if (elements.audio.paused) await elements.audio.play();
     else elements.audio.pause();
     updatePlayerUi();
     return;
   }
 
+  playingReleaseId = release.id;
   currentTrackIndex = index;
   elements.player.classList.remove('hidden');
   elements.playerRelease.textContent = release.title;
@@ -193,12 +199,12 @@ async function playTrack(index, { restart = false } = {}) {
 }
 
 function playRelative(direction) {
-  const release = currentRelease();
+  const release = playingRelease() || currentRelease();
   if (!release?.tracks.length) return;
-  const next = currentTrackIndex === -1
+  const next = currentTrackIndex === -1 || release.id !== playingReleaseId
     ? 0
     : (currentTrackIndex + direction + release.tracks.length) % release.tracks.length;
-  playTrack(next, { restart: true });
+  playTrack(next, { restart: true, releaseId: release.id });
 }
 
 function updatePlayerUi() {
@@ -248,8 +254,11 @@ elements.trackList.addEventListener('click', (event) => {
 
 elements.playReleaseButton.addEventListener('click', () => playTrack(0, { restart: true }));
 elements.playPauseButton.addEventListener('click', () => {
-  if (currentTrackIndex >= 0) playTrack(currentTrackIndex);
-  else playTrack(0, { restart: true });
+  if (playingReleaseId && currentTrackIndex >= 0) {
+    playTrack(currentTrackIndex, { releaseId: playingReleaseId });
+  } else {
+    playTrack(0, { restart: true });
+  }
 });
 elements.previousButton.addEventListener('click', () => playRelative(-1));
 elements.nextButton.addEventListener('click', () => playRelative(1));
@@ -270,7 +279,7 @@ elements.shareReleaseButton.addEventListener('click', () => {
 });
 
 elements.shareTrackButton.addEventListener('click', () => {
-  const release = currentRelease();
+  const release = playingRelease();
   const track = currentTrack();
   if (!release || !track) return;
   share({
@@ -283,9 +292,12 @@ elements.shareTrackButton.addEventListener('click', () => {
 elements.audio.addEventListener('play', updatePlayerUi);
 elements.audio.addEventListener('pause', updatePlayerUi);
 elements.audio.addEventListener('ended', () => {
-  const release = currentRelease();
-  if (currentTrackIndex < release.tracks.length - 1) playTrack(currentTrackIndex + 1, { restart: true });
-  else updatePlayerUi();
+  const release = playingRelease();
+  if (release && currentTrackIndex < release.tracks.length - 1) {
+    playTrack(currentTrackIndex + 1, { restart: true, releaseId: release.id });
+  } else {
+    updatePlayerUi();
+  }
 });
 elements.audio.addEventListener('loadedmetadata', () => {
   elements.durationTime.textContent = formatTime(elements.audio.duration);
@@ -305,7 +317,7 @@ elements.progressInput.addEventListener('input', () => {
 
 async function init() {
   try {
-    const response = await fetch('data/releases.json?v=3', { cache: 'no-cache' });
+    const response = await fetch('data/releases.json?v=4', { cache: 'no-cache' });
     const data = await response.json();
     releases = data.releases || [];
   } catch (error) {
@@ -325,6 +337,7 @@ async function init() {
   const release = currentRelease();
   const trackIndex = release?.tracks.findIndex((track) => track.number === requestedTrack);
   if (trackIndex >= 0) {
+    playingReleaseId = release.id;
     currentTrackIndex = trackIndex;
     const track = release.tracks[trackIndex];
     elements.player.classList.remove('hidden');
