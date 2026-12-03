@@ -1,4 +1,4 @@
-const CACHE_NAME = 'r4dioactive-v3';
+const CACHE_NAME = 'sombras-de-la-destruccion-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const APP_SHELL = [
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
-  './data/releases.json'
+  './data/releases.json',
+  './covers/sombras-de-la-destruccion.webp'
 ];
 
 self.addEventListener('install', (event) => {

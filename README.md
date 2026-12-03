@@ -1,6 +1,6 @@
-# R4DIOACTIVE — Discos
+# Sombras de la destrucción — Discos
 
-Edición digital de dos trabajos de R4DIOACTIVE:
+Edición digital de dos trabajos:
 
 - **Sombras de la destrucción** — disco de 8 temas.
 - **Núcleo** — demo de 4 temas.

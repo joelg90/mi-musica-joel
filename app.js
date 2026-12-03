@@ -2,9 +2,12 @@ const elements = {
   releaseGrid: document.querySelector('#releaseGrid'),
   edition: document.querySelector('#edition'),
   cover: document.querySelector('#cover'),
+  coverImage: document.querySelector('#coverImage'),
+  coverGenerated: document.querySelector('#coverGenerated'),
   coverType: document.querySelector('#coverType'),
   coverTitle: document.querySelector('#coverTitle'),
   disc: document.querySelector('#disc'),
+  discType: document.querySelector('#discType'),
   discTitle: document.querySelector('#discTitle'),
   releaseType: document.querySelector('#releaseType'),
   releaseTitle: document.querySelector('#releaseTitle'),
@@ -66,7 +69,8 @@ function totalDuration(release) {
 
 function renderReleaseGrid() {
   elements.releaseGrid.innerHTML = releases.map((release) => `
-    <button class="release-card ${escapeHtml(release.theme)} ${release.id === currentReleaseId ? 'active' : ''}" type="button" data-release="${escapeHtml(release.id)}">
+    <button class="release-card ${escapeHtml(release.theme)} ${release.coverUrl ? 'has-cover' : ''} ${release.id === currentReleaseId ? 'active' : ''}" type="button" data-release="${escapeHtml(release.id)}">
+      ${release.coverUrl ? `<img class="card-cover" src="${escapeHtml(release.coverUrl)}" alt="">` : ''}
       <span class="card-type">${escapeHtml(release.type)}</span>
       <h3>${escapeHtml(release.title)}</h3>
       <p>${escapeHtml(release.description)}</p>
@@ -79,15 +83,25 @@ function renderEdition() {
   const release = currentRelease();
   if (!release) return;
 
-  elements.cover.className = `cover ${release.theme}`;
+  elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}`;
+  elements.coverImage.classList.toggle('hidden', !release.coverUrl);
+  elements.coverGenerated.classList.toggle('hidden', Boolean(release.coverUrl));
+  if (release.coverUrl) {
+    elements.coverImage.src = release.coverUrl;
+    elements.coverImage.alt = `Portada de ${release.title}`;
+  } else {
+    elements.coverImage.removeAttribute('src');
+    elements.coverImage.alt = '';
+  }
   elements.coverType.textContent = release.type;
   elements.coverTitle.textContent = release.title;
+  elements.discType.textContent = release.type;
   elements.discTitle.textContent = release.title;
   elements.releaseType.textContent = release.type;
   elements.releaseTitle.textContent = release.title;
   elements.releaseDescription.textContent = release.description;
   elements.releaseMeta.textContent = `${release.tracks.length} temas${totalDuration(release)}`;
-  document.title = `R4DIOACTIVE — ${release.title}`;
+  document.title = `${release.title} — Edición digital`;
 
   elements.trackList.innerHTML = release.tracks.map((track, index) => {
     const active = release.id === currentReleaseId && index === currentTrackIndex;
@@ -127,9 +141,8 @@ function setMediaSession(release, track) {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
     title: track.title,
-    artist: 'R4DIOACTIVE',
     album: release.title,
-    artwork: [{ src: new URL('icon.svg', window.location.href).href, sizes: '512x512', type: 'image/svg+xml' }]
+    artwork: [{ src: new URL(release.coverUrl || 'icon.svg', window.location.href).href, sizes: release.coverUrl ? '2112x1168' : '512x512', type: release.coverUrl ? 'image/webp' : 'image/svg+xml' }]
   });
   navigator.mediaSession.setActionHandler('play', () => elements.audio.play());
   navigator.mediaSession.setActionHandler('pause', () => elements.audio.pause());
@@ -242,16 +255,16 @@ elements.previousButton.addEventListener('click', () => playRelative(-1));
 elements.nextButton.addEventListener('click', () => playRelative(1));
 
 elements.sharePageButton.addEventListener('click', () => share({
-  title: 'R4DIOACTIVE — Discos',
-  text: 'Escuchá Sombras de la destrucción y Núcleo de R4DIOACTIVE.',
+  title: 'Sombras de la destrucción — Discos',
+  text: 'Escuchá Sombras de la destrucción y Núcleo.',
   url: shareUrl()
 }));
 
 elements.shareReleaseButton.addEventListener('click', () => {
   const release = currentRelease();
   share({
-    title: `R4DIOACTIVE — ${release.title}`,
-    text: `Escuchá ${release.title} de R4DIOACTIVE.`,
+    title: release.title,
+    text: `Escuchá ${release.title}.`,
     url: shareUrl({ releaseId: release.id })
   });
 });
@@ -261,8 +274,8 @@ elements.shareTrackButton.addEventListener('click', () => {
   const track = currentTrack();
   if (!release || !track) return;
   share({
-    title: `${track.title} — R4DIOACTIVE`,
-    text: `Escuchá “${track.title}” de R4DIOACTIVE.`,
+    title: `${track.title} — ${release.title}`,
+    text: `Escuchá “${track.title}” de ${release.title}.`,
     url: shareUrl({ releaseId: release.id, trackNumber: track.number })
   });
 });
@@ -292,7 +305,7 @@ elements.progressInput.addEventListener('input', () => {
 
 async function init() {
   try {
-    const response = await fetch('data/releases.json?v=2', { cache: 'no-cache' });
+    const response = await fetch('data/releases.json?v=3', { cache: 'no-cache' });
     const data = await response.json();
     releases = data.releases || [];
   } catch (error) {

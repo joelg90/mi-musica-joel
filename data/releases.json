@@ -1,5 +1,4 @@
 {
-  "artist": "R4DIOACTIVE",
   "releases": [
     {
       "description": "Ocho canciones para escuchar de principio a fin, como un disco.",
@@ -56,7 +55,8 @@
           "duration": 291
         }
       ],
-      "type": "Disco"
+      "type": "Disco",
+      "coverUrl": "covers/sombras-de-la-destruccion.webp"
     },
     {
       "description": "Cuatro canciones del demo, reunidas como una edición digital.",

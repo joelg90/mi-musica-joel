@@ -1,13 +1,16 @@
 :root {
   color-scheme: dark;
-  --bg: #0b0d0a;
-  --panel: #151812;
-  --bone: #eee5cf;
-  --muted: #aaa38f;
-  --line: rgba(238, 229, 207, 0.16);
-  --acid: #b7d94e;
-  --oxide: #c45a32;
-  --blood: #7e211c;
+  --bg: #07130f;
+  --panel: #102019;
+  --bone: #e9e4cf;
+  --muted: #b7bfa8;
+  --line: rgba(216, 226, 207, 0.18);
+  --acid: #20c7ad;
+  --moss: #587a2b;
+  --mist: #d8e2cf;
+  --ochre: #a8843c;
+  --oxide: #a43a24;
+  --blood: #641811;
   --shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -19,9 +22,10 @@ body {
   min-height: 100vh;
   padding-bottom: 8.5rem;
   background:
-    radial-gradient(circle at 88% 4%, rgba(183, 217, 78, 0.13), transparent 30rem),
-    radial-gradient(circle at 4% 42%, rgba(126, 33, 28, 0.24), transparent 34rem),
-    linear-gradient(155deg, #090b09, var(--bg) 52%, #12150f);
+    radial-gradient(circle at 88% 4%, rgba(32, 199, 173, 0.2), transparent 30rem),
+    radial-gradient(circle at 4% 42%, rgba(88, 122, 43, 0.28), transparent 34rem),
+    radial-gradient(circle at 72% 78%, rgba(100, 24, 17, 0.24), transparent 30rem),
+    linear-gradient(155deg, #04100c, var(--bg) 52%, #142116);
   color: var(--bone);
 }
 button { font: inherit; cursor: pointer; }
@@ -49,15 +53,17 @@ a { color: inherit; }
   gap: 1rem;
   padding: 0.85rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 13, 10, 0.82);
+  background: rgba(7, 19, 15, 0.86);
   backdrop-filter: blur(18px);
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  font-size: clamp(0.82rem, 2.6vw, 1rem);
   font-weight: 950;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 .radiation { color: var(--acid); font-size: 1.55rem; }
@@ -118,7 +124,7 @@ h2 {
 }
 .release-card:hover, .release-card.active {
   transform: translateY(-4px) rotate(-0.25deg);
-  border-color: rgba(183, 217, 78, 0.62);
+  border-color: rgba(32, 199, 173, 0.68);
 }
 .release-card::after {
   content: "☢";
@@ -129,8 +135,8 @@ h2 {
   line-height: 1;
   opacity: 0.13;
 }
-.release-card.sombras { background: linear-gradient(145deg, #21100e, #11130f 58%, #2a1712); }
-.release-card.nucleo { background: linear-gradient(145deg, #17200f, #10130e 58%, #263012); }
+.release-card.sombras { background: linear-gradient(145deg, #17352a, #07130f 58%, #3a1a12); }
+.release-card.nucleo { background: linear-gradient(145deg, #24401f, #0a1a14 58%, #17352a); }
 .release-card .card-type {
   display: inline-block;
   padding: 0.35rem 0.7rem;
@@ -172,7 +178,7 @@ h2 {
   padding: clamp(1.2rem, 4vw, 2.4rem);
   border: 1px solid var(--line);
   border-radius: 2rem;
-  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  background: linear-gradient(145deg, rgba(32,199,173,.1), rgba(88,122,43,.07) 48%, rgba(100,24,17,.1));
   box-shadow: var(--shadow);
 }
 .edition-stage {
@@ -201,17 +207,78 @@ h2 {
   border: 1px solid rgba(238,229,207,.28);
   background:
     linear-gradient(155deg, rgba(255,255,255,.1), transparent 38%),
-    radial-gradient(circle at 72% 22%, rgba(196,90,50,.55), transparent 42%),
-    linear-gradient(145deg, #2a120f, #0d0f0c 62%, #1d2116);
+    radial-gradient(circle at 72% 22%, rgba(164,58,36,.5), transparent 42%),
+    linear-gradient(145deg, #17352a, #07130f 62%, #24351c);
   box-shadow: 24px 30px 60px rgba(0,0,0,.48);
   transform: rotate(-2deg);
 }
 .cover.nucleo {
   background:
     linear-gradient(155deg, rgba(255,255,255,.1), transparent 38%),
-    radial-gradient(circle at 72% 22%, rgba(183,217,78,.42), transparent 42%),
-    linear-gradient(145deg, #1d2a10, #0d100b 62%, #252d13);
+    radial-gradient(circle at 72% 22%, rgba(32,199,173,.45), transparent 42%),
+    linear-gradient(145deg, #24401f, #07130f 62%, #17352a);
 }
+
+.release-card.has-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+}
+.release-card.has-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(7,19,15,.08) 28%, rgba(7,19,15,.72) 68%, rgba(7,19,15,.96));
+}
+.release-card.has-cover::after { display: none; }
+.card-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.release-card.has-cover .card-type {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  z-index: 1;
+  background: rgba(7,19,15,.72);
+  backdrop-filter: blur(10px);
+}
+.release-card.has-cover h3 { margin: 0 0 .7rem; }
+.release-card.has-cover p { margin: 0; color: var(--mist); }
+.release-card.has-cover .card-meta {
+  position: static;
+  margin-top: 1rem;
+  color: var(--acid);
+}
+
+.cover-generated {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover.has-image {
+  width: 88%;
+  aspect-ratio: 2112 / 1168;
+  top: 13%;
+  padding: 0;
+  overflow: hidden;
+  background: #07130f;
+}
+.cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .cover-top, .cover-bottom {
   display: flex;
   justify-content: space-between;
@@ -233,7 +300,7 @@ h2 {
   color: var(--acid);
   font-size: clamp(5rem, 14vw, 9rem);
   line-height: 1;
-  text-shadow: 0 0 34px rgba(183,217,78,.35);
+  text-shadow: 0 0 34px rgba(32,199,173,.42);
 }
 .disc {
   position: absolute;
@@ -343,7 +410,7 @@ h2 {
   margin-top: 1.5rem;
   padding: 1.2rem;
   border-left: 4px solid var(--oxide);
-  background: rgba(196,90,50,.1);
+  background: rgba(164,58,36,.12);
   color: var(--muted);
   line-height: 1.6;
 }
@@ -364,7 +431,7 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
   padding: .8rem 1rem;
   border: 1px solid var(--line);
   border-radius: 1.6rem;
-  background: rgba(13,15,12,.94);
+  background: rgba(7,19,15,.94);
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
 }
@@ -426,6 +493,8 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
   .release-card h3 { margin-top: 3.5rem; }
   .edition-stage { grid-template-columns: 1fr; }
   .cover-scene { width: min(100%, 460px); }
+  .cover.has-image { width: 94%; top: 16%; }
+  .brand { max-width: 72vw; }
   .track-row { grid-template-columns: 2.2rem minmax(0,1fr) auto; }
   .track-duration { display: none; }
   .player { grid-template-columns: 1fr auto; gap: .65rem; }
