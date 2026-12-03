@@ -488,6 +488,8 @@ h2 {
 .cover-art-dialog img {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 2112 / 1168;
   max-height: calc(94dvh - 4.2rem);
   object-fit: contain;
   background: #000;
