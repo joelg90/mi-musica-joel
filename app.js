@@ -22,6 +22,7 @@ const elements = {
   playerTitle: document.querySelector('#playerTitle'),
   previousButton: document.querySelector('#previousButton'),
   playPauseButton: document.querySelector('#playPauseButton'),
+  stopButton: document.querySelector('#stopButton'),
   nextButton: document.querySelector('#nextButton'),
   progressInput: document.querySelector('#progressInput'),
   currentTime: document.querySelector('#currentTime'),
@@ -88,7 +89,9 @@ function renderEdition() {
   const release = currentRelease();
   if (!release) return;
 
-  elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}`;
+  const isPlayingEdition = release.id === playingReleaseId && !elements.audio.paused;
+  elements.cover.className = `cover ${release.theme}${release.coverUrl ? ' has-image' : ''}${isPlayingEdition ? ' playing' : ''}`;
+  elements.disc.classList.toggle('playing', isPlayingEdition);
   elements.coverImage.classList.toggle('hidden', !release.coverUrl);
   elements.coverGenerated.classList.toggle('hidden', Boolean(release.coverUrl));
   if (release.coverUrl) {
@@ -151,6 +154,7 @@ function setMediaSession(release, track) {
   });
   navigator.mediaSession.setActionHandler('play', () => elements.audio.play());
   navigator.mediaSession.setActionHandler('pause', () => elements.audio.pause());
+  navigator.mediaSession.setActionHandler('stop', () => stopPlayback());
   navigator.mediaSession.setActionHandler('previoustrack', () => playRelative(-1));
   navigator.mediaSession.setActionHandler('nexttrack', () => playRelative(1));
   navigator.mediaSession.setActionHandler('seekbackward', () => {
@@ -211,8 +215,17 @@ function updatePlayerUi() {
   const playing = Boolean(currentTrack() && !elements.audio.paused);
   elements.playPauseButton.textContent = playing ? '❚❚' : '▶';
   elements.playPauseButton.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
-  elements.disc.classList.toggle('playing', playing);
+  elements.stopButton.disabled = !currentTrack();
   renderEdition();
+}
+
+function stopPlayback() {
+  if (!currentTrack()) return;
+  elements.audio.pause();
+  elements.audio.currentTime = 0;
+  elements.progressInput.value = '0';
+  elements.currentTime.textContent = '0:00';
+  updatePlayerUi();
 }
 
 function shareUrl({ releaseId = null, trackNumber = null } = {}) {
@@ -260,6 +273,7 @@ elements.playPauseButton.addEventListener('click', () => {
     playTrack(0, { restart: true });
   }
 });
+elements.stopButton.addEventListener('click', stopPlayback);
 elements.previousButton.addEventListener('click', () => playRelative(-1));
 elements.nextButton.addEventListener('click', () => playRelative(1));
 

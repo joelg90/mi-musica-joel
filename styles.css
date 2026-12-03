@@ -189,28 +189,43 @@ h2 {
 }
 .cover-scene {
   position: relative;
-  width: min(100%, 540px);
-  aspect-ratio: 1.18;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
   margin-inline: auto;
 }
 .cover {
   position: absolute;
-  left: 0;
-  top: 4%;
+  left: 8%;
+  top: 8%;
   z-index: 2;
-  width: 76%;
+  width: 84%;
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(1rem, 3vw, 1.7rem);
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 3.4rem);
   border: 1px solid rgba(238,229,207,.28);
+  border-radius: 50%;
   background:
     linear-gradient(155deg, rgba(255,255,255,.1), transparent 38%),
     radial-gradient(circle at 72% 22%, rgba(164,58,36,.5), transparent 42%),
     linear-gradient(145deg, #17352a, #07130f 62%, #24351c);
-  box-shadow: 24px 30px 60px rgba(0,0,0,.48);
-  transform: rotate(-2deg);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 70px rgba(0,0,0,.42), 24px 30px 60px rgba(0,0,0,.48);
+  animation: spin 13s linear infinite paused;
+}
+.cover.playing { animation-play-state: running; }
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #07130f 0 3.2%, rgba(233,228,207,.92) 3.5% 4.2%, rgba(7,19,15,.88) 4.6% 7%, transparent 7.4%),
+    repeating-radial-gradient(circle, transparent 0 7px, rgba(0,0,0,.16) 8px, transparent 9px 15px),
+    linear-gradient(135deg, rgba(255,255,255,.16), transparent 34%, rgba(0,0,0,.18) 72%);
 }
 .cover.nucleo {
   background:
@@ -274,9 +289,9 @@ h2 {
   justify-content: space-between;
 }
 .cover.has-image {
-  width: 88%;
-  aspect-ratio: 2112 / 1168;
-  top: 13%;
+  width: 84%;
+  aspect-ratio: 1;
+  top: 8%;
   padding: 0;
   overflow: hidden;
   background: #07130f;
@@ -314,8 +329,8 @@ h2 {
 .disc {
   position: absolute;
   right: 0;
-  top: 7%;
-  width: 72%;
+  top: 0;
+  width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
@@ -326,6 +341,7 @@ h2 {
 }
 .disc.playing { animation-play-state: running; }
 .disc-label {
+  display: none;
   position: absolute;
   inset: 36%;
   display: grid;
@@ -502,7 +518,7 @@ footer { padding: 1rem 0 2rem; color: var(--muted); text-align: center; }
   .release-card h3 { margin-top: 3.5rem; }
   .edition-stage { grid-template-columns: 1fr; }
   .cover-scene { width: min(100%, 460px); }
-  .cover.has-image { width: 94%; top: 16%; }
+  .cover.has-image { width: 84%; top: 8%; }
   .brand { max-width: 72vw; }
   .track-row { grid-template-columns: 2.2rem minmax(0,1fr) auto; }
   .track-duration { display: none; }
