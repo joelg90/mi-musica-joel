@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="Escuchá y compartí la música de Joel.">
+  <title>Mi música — Joel</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Ir al inicio">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span>Mi música</span>
+    </a>
+    <div class="top-actions">
+      <button class="ghost-button" id="sharePageButton" type="button">Compartir página</button>
+      <button class="primary-button small" id="toggleOwnerButton" type="button" aria-expanded="false">Subir tema</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero" aria-labelledby="artistName">
+      <div class="hero-copy">
+        <p class="eyebrow">Gualeguaychú · Entre Ríos</p>
+        <h1 id="artistName">Joel</h1>
+        <p class="tagline" id="artistTagline">Canciones propias para escuchar y compartir.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="playAllButton" type="button">▶ Reproducir todo</button>
+          <a class="ghost-button link-button hidden" id="instagramLink" href="#" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <p class="hero-note">Sin cuenta para escuchar. Pensada para sonar también con la pantalla bloqueada.</p>
+      </div>
+      <div class="vinyl-wrap" aria-hidden="true">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-label">♪</div>
+        </div>
+        <div class="vinyl-shadow"></div>
+      </div>
+    </section>
+
+    <section class="owner-panel hidden" id="ownerPanel" aria-labelledby="ownerTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Modo propietario</p>
+          <h2 id="ownerTitle">Subí un tema</h2>
+        </div>
+        <button class="icon-button" id="closeOwnerButton" type="button" aria-label="Cerrar panel">×</button>
+      </div>
+
+      <div class="notice">
+        <strong>Primera prueba:</strong> el tema queda guardado en este navegador para probarlo. Para que otra persona lo escuche desde el enlace, hay que publicarlo con el paquete de exportación o conectar el almacenamiento en la próxima etapa.
+      </div>
+
+      <form id="uploadForm">
+        <div class="form-grid">
+          <label>
+            Título del tema
+            <input id="trackTitle" name="title" type="text" maxlength="90" placeholder="Ej.: Parásito" required>
+          </label>
+          <label>
+            Género
+            <input id="trackGenre" name="genre" type="text" maxlength="40" placeholder="Ej.: Metal">
+          </label>
+          <label class="full">
+            Descripción breve
+            <textarea id="trackDescription" name="description" rows="3" maxlength="280" placeholder="Contá algo del tema, la grabación o los créditos."></textarea>
+          </label>
+          <label>
+            Archivo de audio
+            <input id="audioFile" name="audio" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,.mp3,.m4a,.aac,.ogg,.wav" required>
+            <small>MP3 o M4A recomendado para compartir.</small>
+          </label>
+          <label>
+            Portada opcional
+            <input id="coverFile" name="cover" type="file" accept="image/*">
+            <small>Si no elegís una, se genera una portada simple.</small>
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input id="rightsCheck" type="checkbox" required>
+          <span>Confirmo que este tema es mío o que tengo permiso para publicarlo.</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Guardar y escuchar</button>
+          <button class="ghost-button" id="demoTrackButton" type="button">Crear tema de prueba</button>
+        </div>
+        <p class="form-status" id="uploadStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <details class="settings-box">
+        <summary>Datos del artista</summary>
+        <form id="artistForm">
+          <div class="form-grid">
+            <label>
+              Nombre visible
+              <input id="artistNameInput" type="text" maxlength="60" value="Joel">
+            </label>
+            <label>
+              Instagram
+              <input id="instagramInput" type="url" placeholder="https://instagram.com/...">
+            </label>
+            <label class="full">
+              Frase principal
+              <input id="artistTaglineInput" type="text" maxlength="120" value="Canciones propias para escuchar y compartir.">
+            </label>
+          </div>
+          <button class="ghost-button" type="submit">Guardar datos</button>
+        </form>
+      </details>
+
+      <div class="export-box">
+        <div>
+          <h3>Preparar publicación</h3>
+          <p>Descargá el índice de temas locales. Después se colocan los audios en <code>music/</code>, las portadas en <code>covers/</code> y ese índice en <code>data/tracks.json</code>.</p>
+        </div>
+        <button class="ghost-button" id="exportButton" type="button">Exportar índice</button>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="libraryTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Escuchar</p>
+          <h2 id="libraryTitle">Temas</h2>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Buscar temas</span>
+          <input id="searchInput" type="search" placeholder="Buscar tema o género">
+        </label>
+      </div>
+
+      <div class="track-list" id="trackList"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-disc" aria-hidden="true">♪</div>
+        <h3>Todavía no hay temas publicados</h3>
+        <p>Subí tu primer tema para probar el reproductor, o creá uno de prueba desde el panel.</p>
+        <button class="primary-button" id="emptyUploadButton" type="button">Subir mi primer tema</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Primera prueba personal. Más adelante, la idea es abrirla a bandas locales.</p>
+  </footer>
+
+  <section class="player hidden" id="player" aria-label="Reproductor">
+    <div class="player-track">
+      <div class="player-cover" id="playerCover" aria-hidden="true">♪</div>
+      <div class="player-meta">
+        <strong id="playerTitle">Sin tema</strong>
+        <span id="playerArtist">Joel</span>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="icon-button" id="previousButton" type="button" aria-label="Tema anterior">⏮</button>
+        <button class="play-button" id="playPauseButton" type="button" aria-label="Reproducir">▶</button>
+        <button class="icon-button" id="nextButton" type="button" aria-label="Tema siguiente">⏭</button>
+      </div>
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <input id="progressInput" type="range" min="0" max="1000" value="0" aria-label="Progreso del tema">
+        <span id="durationTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-actions">
+      <button class="ghost-button small" id="shareTrackButton" type="button">Compartir</button>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
