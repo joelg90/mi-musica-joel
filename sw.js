@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sombras-de-la-destruccion-v21';
+const CACHE_NAME = 'sombras-de-la-destruccion-v22';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icon.svg',
   './data/releases.json',
-  './covers/sombras-de-la-destruccion.webp'
+  './covers/sombras-de-la-destruccion.webp',
+  './assets/espinillo-emblem.webp'
 ];
 
 self.addEventListener('install', (event) => {
