@@ -102,7 +102,7 @@ function renderEdition() {
     elements.coverImage.removeAttribute('src');
     elements.coverImage.alt = '';
   }
-  elements.coverType.textContent = release.type;
+  elements.coverType.textContent = `(${release.type.toLowerCase()})`;
   elements.coverTitle.textContent = release.title;
   elements.discType.textContent = release.type;
   elements.discTitle.textContent = release.title;
