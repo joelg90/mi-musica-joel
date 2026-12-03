@@ -486,7 +486,7 @@ h2 {
   border-top: 1px solid var(--line);
   font-size: .98rem !important;
 }
-.credits-art-label { margin-top: .65rem; }
+.credits-art { display: grid; gap: .25rem; margin-top: .65rem; }
 .credits-production a { color: var(--bone); font-weight: 900; text-decoration-color: var(--acid); text-underline-offset: .2em; }
 
 .back-cover {
