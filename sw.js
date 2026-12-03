@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mi-musica-v1';
+const CACHE_NAME = 'r4dioactive-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
-  './data/tracks.json'
+  './data/releases.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -28,12 +28,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
-  const isAudio = /\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname);
-
-  // El audio va directo a la red para permitir streaming y rangos parciales.
-  if (isAudio) return;
+  if (/\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)) return;
 
   event.respondWith(
     fetch(request)

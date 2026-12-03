@@ -1,0 +1,95 @@
+{
+  "artist": "R4DIOACTIVE",
+  "releases": [
+    {
+      "description": "Ocho canciones para escuchar de principio a fin, como un disco.",
+      "id": "sombras-de-la-destruccion",
+      "theme": "sombras",
+      "title": "Sombras de la destrucción",
+      "tracks": [
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/01-la-peste.mp3",
+          "number": 1,
+          "title": "La Peste",
+          "duration": 157
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/02-luces-blancas.mp3",
+          "number": 2,
+          "title": "Luces Blancas",
+          "duration": 229
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/03-reactor.mp3",
+          "number": 3,
+          "title": "Reactor",
+          "duration": 262
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/04-tanto-tiempo.mp3",
+          "number": 4,
+          "title": "Tanto Tiempo",
+          "duration": 219
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/05-realidades.mp3",
+          "number": 5,
+          "title": "Realidades",
+          "duration": 142
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/06-verdades.mp3",
+          "number": 6,
+          "title": "Verdades",
+          "duration": 232
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/07-carta-de-un-olvidado.mp3",
+          "number": 7,
+          "title": "Carta de un olvidado",
+          "duration": 304
+        },
+        {
+          "audioUrl": "music/sombras-de-la-destruccion/08-destructor.mp3",
+          "number": 8,
+          "title": "Destructor",
+          "duration": 291
+        }
+      ],
+      "type": "Disco"
+    },
+    {
+      "description": "Cuatro canciones del demo, reunidas como una edición digital.",
+      "id": "nucleo",
+      "theme": "nucleo",
+      "title": "Núcleo",
+      "tracks": [
+        {
+          "audioUrl": "music/nucleo/01-desierto.mp3",
+          "duration": 203,
+          "number": 1,
+          "title": "Desierto"
+        },
+        {
+          "audioUrl": "music/nucleo/02-no-te-dejes-enganar.mp3",
+          "duration": 198,
+          "number": 2,
+          "title": "No te dejes engañar"
+        },
+        {
+          "audioUrl": "music/nucleo/03-oscuro-negocio.mp3",
+          "duration": 224,
+          "number": 3,
+          "title": "Oscuro negocio"
+        },
+        {
+          "audioUrl": "music/nucleo/04-en-guardia.mp3",
+          "duration": 188,
+          "number": 4,
+          "title": "En guardia"
+        }
+      ],
+      "type": "Demo"
+    }
+  ]
+}

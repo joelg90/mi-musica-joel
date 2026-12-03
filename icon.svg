@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mi música">
-  <rect width="512" height="512" rx="112" fill="#101410"/>
-  <circle cx="256" cy="256" r="176" fill="#080908"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#2b312a" stroke-width="8"/>
-  <circle cx="256" cy="256" r="118" fill="none" stroke="#222722" stroke-width="8"/>
-  <circle cx="256" cy="256" r="78" fill="#b65c38"/>
-  <circle cx="256" cy="256" r="34" fill="#f2ead8"/>
-  <path d="M232 292V190l92-20v96" fill="none" stroke="#f2ead8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="218" cy="294" r="24" fill="#f2ead8"/>
-  <circle cx="310" cy="268" r="24" fill="#f2ead8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="R4DIOACTIVE">
+  <rect width="512" height="512" rx="96" fill="#0b0d0a"/>
+  <circle cx="256" cy="256" r="178" fill="#060706"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#2b2f27" stroke-width="8"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#20241d" stroke-width="8"/>
+  <circle cx="256" cy="256" r="42" fill="#b7d94e"/>
+  <path d="M256 214 214 132h84zM292 278l82 48-42 72zM220 278l-82 48 42 72z" fill="#b7d94e"/>
+  <circle cx="256" cy="256" r="28" fill="#0b0d0a"/>
 </svg>
